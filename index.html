@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>In riproduzione</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Player">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="bg"></div>
+<main>
+  <section class="card" id="card">
+    <img class="cover" id="cover" alt="Copertina">
+    <div class="meta">
+      <div class="txt"><div id="title"></div><div id="sub"></div></div>
+      <button class="more" id="more" aria-label="Personalizza"><svg viewBox="0 0 24 24" width="20"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></svg></button>
+    </div>
+    <div class="bar" id="scrub"><div class="trk"><i></i></div></div>
+    <div class="times"><span id="tl">--:--</span><span id="tr">--:--</span></div>
+    <div class="ctl">
+      <button id="back" aria-label="Indietro di 15 secondi"><svg viewBox="0 0 40 40" width="46"><path d="M20 8a13 13 0 1 1-13 13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M20 2.5l-6.5 5.5 6.5 5.5z" fill="currentColor"/><text x="20" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">15</text></svg></button>
+      <button id="play" aria-label="Play/Pausa"><svg viewBox="0 0 40 40" width="68"><path class="ic-play" d="M12 7.5v25a2 2 0 0 0 3 1.7l20-12.5a2 2 0 0 0 0-3.4L15 5.8a2 2 0 0 0-3 1.7z" fill="currentColor"/><g class="ic-pause" fill="currentColor"><rect x="9" y="7" width="7.5" height="26" rx="2.2"/><rect x="23.5" y="7" width="7.5" height="26" rx="2.2"/></g></svg></button>
+      <button id="fwd" aria-label="Avanti di 15 secondi"><svg viewBox="0 0 40 40" width="46"><path d="M20 8a13 13 0 1 0 13 13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M20 2.5l6.5 5.5-6.5 5.5z" fill="currentColor"/><text x="20" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">15</text></svg></button>
+    </div>
+    <div class="vol">
+      <svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" fill="currentColor"/></svg>
+      <div class="bar" id="vol"><div class="trk"><i></i></div></div>
+      <svg viewBox="0 0 24 24"><path d="M3 9.5h3.5L11 6v12l-4.5-3.5H3z" fill="currentColor"/><path d="M14 9a4 4 0 0 1 0 6M16.5 6.5a7.5 7.5 0 0 1 0 11M19 4a11 11 0 0 1 0 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    </div>
+    <button class="air" id="airBtn"><svg viewBox="0 0 24 24"><path d="M7.5 16.5a6 6 0 1 1 9 0M4.5 18.5a10 10 0 1 1 15 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M12 14l5 6H7z" fill="currentColor"/></svg>AirPlay</button>
+  </section>
+</main>
+<audio id="audio" preload="metadata" playsinline></audio>
+
+<div id="scrim"></div>
+<section class="sheet" id="sheet">
+  <div class="grab"></div><h2>Personalizza</h2>
+  <label>File audio dal dispositivo</label><input type="file" id="fAudio" accept="audio/*">
+  <label>Oppure link audio / stream</label><input type="url" id="fUrl" placeholder="https://…/episodio.mp3">
+  <label>Copertina</label><input type="file" id="fCover" accept="image/*">
+  <label>Titolo</label><input type="text" id="fTitle">
+  <label>Sottotitolo / sorgente</label><input type="text" id="fSub" placeholder="In ascolto su Echo Dot">
+  <label>Durata manuale (mm:ss)</label><input type="text" id="fDur" inputmode="numeric" placeholder="8:20">
+  <label class="chk"><input type="checkbox" id="fTimer"> Solo timer visivo (senza audio)</label>
+  <button class="btn" id="save">Salva</button>
+</section>
+<section class="sheet small" id="airSheet">
+  <div class="grab"></div><h2>AirPlay</h2>
+  <label>Dispositivo mostrato nel sottotitolo</label><input type="text" id="dev" placeholder="Echo Dot">
+  <div class="chips" id="chips"><button>iPhone</button><button>Echo Dot</button><button>HomePod</button><button>Apple TV</button></div>
+  <button class="btn ghost" id="sysPick">Scegli uscita di sistema</button>
+  <button class="btn" id="airOk">Fine</button>
+</section>
+<script src="app.js"></script>
+</body>
+</html>
